@@ -9,6 +9,8 @@ import JoinSection from "@/src/components/sections/JoinSection";
 import RegistrationSection from "@/src/components/sections/RegistrationSection";
 import RulesSection from "@/src/components/sections/RulesSection";
 import WinnersSection from "@/src/components/sections/WinnersSection";
+import { SHOW_PUBLIC_REGISTRATION } from "@/lib/public-registration";
+import RegistrationClosedNotice from "@/src/components/sections/RegistrationClosedNotice";
 
 export default function Home() {
   return (
@@ -17,7 +19,7 @@ export default function Home() {
       <AboutSection />
       <JoinSection />
       <RulesSection />
-      <RegistrationSection />
+      {SHOW_PUBLIC_REGISTRATION ? <RegistrationSection /> : <RegistrationClosedNotice />}
       <GallerySection />
       <WinnersSection />
       <FAQSection />

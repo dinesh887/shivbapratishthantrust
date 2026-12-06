@@ -1,0 +1,1 @@
+export const SHOW_PUBLIC_REGISTRATION = false;

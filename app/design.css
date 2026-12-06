@@ -527,3 +527,53 @@ html,body{overflow-x:clip}
 @media(min-width:821px){
   .footer-address-copy{font-size:18px;line-height:1.6}
 }
+
+.registration-closed-card{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  align-items:center;
+  gap:28px;
+  max-width:920px;
+  margin:0 auto;
+  padding:40px 48px;
+  border-top:5px solid #FFD21F;
+  border-left:4px solid #980315;
+  border-radius:12px;
+  background:#FBF3E4;
+  color:#2B1810;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.registration-closed-icon{
+  display:grid;
+  width:80px;
+  aspect-ratio:1;
+  place-items:center;
+  border:1px solid #D9C7A3;
+  border-radius:50%;
+  background:#F4E7C8;
+  color:#7A0210;
+}
+.registration-closed-copy h2{
+  margin:0 0 18px;
+  color:#7A0210;
+  font-family:'Noto Sans Devanagari','Yatra One','Mukta','Nirmala UI',sans-serif;
+  font-size:32px;
+  line-height:1.4;
+}
+.registration-closed-copy p{
+  margin:0 0 12px;
+  font-size:17px;
+  line-height:1.75;
+}
+.registration-closed-copy p:last-child{margin-bottom:0;font-weight:700;color:#7A0210}
+
+@media(max-width:820px){
+  .registration-closed-card{grid-template-columns:1fr;justify-items:center;gap:20px;padding:32px 28px;text-align:center}
+  .registration-closed-copy h2{font-size:28px}
+}
+@media(max-width:420px){
+  .registration-closed-card{padding:28px 20px}
+  .registration-closed-copy h2{font-size:24px}
+  .registration-closed-copy p{font-size:16px}
+}

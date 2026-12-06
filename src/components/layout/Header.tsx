@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLanguage, useLanguageContent } from "@/src/components/layout/LanguageProvider";
+import { SHOW_PUBLIC_REGISTRATION } from "@/lib/public-registration";
 
 type HeaderProps = { className?: string; homeLinks?: boolean };
 
@@ -22,7 +23,7 @@ export default function Header({ className, homeLinks = false }: HeaderProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
-  const navigationLinks = header.navigation.map((item) => (
+  const navigationLinks = header.navigation.filter((item) => SHOW_PUBLIC_REGISTRATION || item.href !== "#register").map((item) => (
     <a key={item.href} href={href(item.href)} onClick={() => setMenuOpen(false)}>{item.label}</a>
   ));
   const languageSwitcher = content.languageSwitcher;
@@ -45,7 +46,7 @@ export default function Header({ className, homeLinks = false }: HeaderProps) {
         </a>
         <nav className="nav" aria-label={header.navLabel}>{navigationLinks}</nav>
         <div className="desktop-language-switch">{languageButtons}</div>
-        <a className="btn pri hbtn" href={href(header.action.href)} style={{ padding: "10px 20px", minHeight: 44 }}>{header.action.label}</a>
+        {SHOW_PUBLIC_REGISTRATION && <a className="btn pri hbtn" href={href(header.action.href)} style={{ padding: "10px 20px", minHeight: 44 }}>{header.action.label}</a>}
         <button
           type="button"
           className="mobile-menu-toggle"
@@ -62,7 +63,7 @@ export default function Header({ className, homeLinks = false }: HeaderProps) {
       <nav id="site-mobile-navigation" className="mobile-nav" aria-label={header.navLabel} hidden={!menuOpen}>
         {navigationLinks}
         <div className="mobile-language-switch">{languageButtons}</div>
-        <a className="mobile-register" href={href(header.action.href)} onClick={() => setMenuOpen(false)}>{header.action.label}</a>
+        {SHOW_PUBLIC_REGISTRATION && <a className="mobile-register" href={href(header.action.href)} onClick={() => setMenuOpen(false)}>{header.action.label}</a>}
       </nav>
     </header>
   );
